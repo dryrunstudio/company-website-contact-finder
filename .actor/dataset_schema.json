@@ -1,0 +1,322 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "input": {
+                "type": "string",
+                "description": "The website exactly as you entered it."
+            },
+            "url": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "The address that was actually opened, after redirects."
+            },
+            "domain": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "The site's main domain."
+            },
+            "status": {
+                "type": "string",
+                "description": "contacts-found, social-links-only, nothing-found, blocked, robots-disallowed, parked, unreachable, error or invalid-input."
+            },
+            "companyName": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Name taken from the site's own data or title."
+            },
+            "email": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "The best email found: the site's own shared mailbox when there is one."
+            },
+            "phone": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "The best phone number, in international format (+4930123456)."
+            },
+            "emails": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "Every email found, best first."
+            },
+            "phones": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "Every phone number found, best first."
+            },
+            "faxes": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                },
+                "description": "Fax numbers, kept apart from phones."
+            },
+            "linkedin": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "LinkedIn page."
+            },
+            "facebook": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Facebook page."
+            },
+            "instagram": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Instagram profile."
+            },
+            "x": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "X (Twitter) profile."
+            },
+            "youtube": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "YouTube channel."
+            },
+            "tiktok": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "TikTok profile."
+            },
+            "whatsapp": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "WhatsApp link."
+            },
+            "otherSocials": {
+                "type": "object",
+                "description": "Other profiles by network (pinterest, github, telegram, xing ...)."
+            },
+            "contactPage": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Address of the site's contact page, when one was read."
+            },
+            "hasContactForm": {
+                "type": [
+                    "boolean",
+                    "null"
+                ],
+                "description": "True when the home or contact page has a message form."
+            },
+            "address": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Postal address from the site's structured data, when present."
+            },
+            "country": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Two-letter country the site appears to be in."
+            },
+            "language": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Language the site declares."
+            },
+            "description": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "The site's own short description."
+            },
+            "emailDetails": {
+                "type": "array",
+                "items": {
+                    "type": "object"
+                },
+                "description": "Per email: type (generic, personal, other, noreply), relation to the site, how and where it was found, and whether its domain accepts mail."
+            },
+            "phoneDetails": {
+                "type": "array",
+                "items": {
+                    "type": "object"
+                },
+                "description": "Per phone: display format, type (fixed-line, mobile ...), how and where it was found."
+            },
+            "pagesRead": {
+                "type": "array",
+                "items": {
+                    "type": "object"
+                },
+                "description": "The pages that were read, with their kind and HTTP status."
+            },
+            "notes": {
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "Plain-language remarks, for example why nothing could be read."
+            },
+            "checkedAt": {
+                "type": "string",
+                "description": "When the site was read (UTC)."
+            }
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "description": "One row per website with the best email and phone.",
+            "transformation": {
+                "fields": [
+                    "input",
+                    "status",
+                    "companyName",
+                    "email",
+                    "phone",
+                    "emails",
+                    "phones",
+                    "contactPage",
+                    "country",
+                    "notes"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "input": {
+                        "label": "Website",
+                        "format": "text"
+                    },
+                    "status": {
+                        "label": "Result",
+                        "format": "text"
+                    },
+                    "companyName": {
+                        "label": "Company",
+                        "format": "text"
+                    },
+                    "email": {
+                        "label": "Best email",
+                        "format": "text"
+                    },
+                    "phone": {
+                        "label": "Best phone",
+                        "format": "text"
+                    },
+                    "emails": {
+                        "label": "All emails",
+                        "format": "array"
+                    },
+                    "phones": {
+                        "label": "All phones",
+                        "format": "array"
+                    },
+                    "contactPage": {
+                        "label": "Contact page",
+                        "format": "link"
+                    },
+                    "country": {
+                        "label": "Country",
+                        "format": "text"
+                    },
+                    "notes": {
+                        "label": "Notes",
+                        "format": "text"
+                    }
+                }
+            }
+        },
+        "socials": {
+            "title": "Social profiles",
+            "description": "The social profiles linked from each website.",
+            "transformation": {
+                "fields": [
+                    "input",
+                    "companyName",
+                    "linkedin",
+                    "facebook",
+                    "instagram",
+                    "x",
+                    "youtube",
+                    "tiktok",
+                    "whatsapp"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "input": {
+                        "label": "Website",
+                        "format": "text"
+                    },
+                    "companyName": {
+                        "label": "Company",
+                        "format": "text"
+                    },
+                    "linkedin": {
+                        "label": "LinkedIn",
+                        "format": "link"
+                    },
+                    "facebook": {
+                        "label": "Facebook",
+                        "format": "link"
+                    },
+                    "instagram": {
+                        "label": "Instagram",
+                        "format": "link"
+                    },
+                    "x": {
+                        "label": "X",
+                        "format": "link"
+                    },
+                    "youtube": {
+                        "label": "YouTube",
+                        "format": "link"
+                    },
+                    "tiktok": {
+                        "label": "TikTok",
+                        "format": "link"
+                    },
+                    "whatsapp": {
+                        "label": "WhatsApp",
+                        "format": "link"
+                    }
+                }
+            }
+        }
+    }
+}

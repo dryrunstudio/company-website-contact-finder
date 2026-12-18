@@ -1,0 +1,18 @@
+{
+    "actorSpecification": 1,
+    "name": "company-website-contact-finder",
+    "title": "Company Website Contact Finder",
+    "description": "Give it a list of company websites. It reads each site's home, contact and legal-notice pages and returns the public emails, phone numbers and social profiles it finds, one row per website, with the best email and phone picked out. You pay only for websites where a contact was found.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "defaultMemoryMbytes": 1024,
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 4096,
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md",
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    }
+}

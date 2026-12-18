@@ -1,0 +1,67 @@
+{
+    "title": "Company Website Contact Finder input",
+    "description": "Paste the websites you want contact details for. Everything else has sensible defaults.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "websites": {
+            "title": "Websites",
+            "type": "array",
+            "description": "Company websites to read, one per line. A bare domain such as example.com is enough; a full address works too. Repeats are read once.",
+            "editor": "stringList",
+            "prefill": [
+                "gnu.org",
+                "creativecommons.org",
+                "wikimediafoundation.org"
+            ],
+            "items": {
+                "type": "string"
+            }
+        },
+        "maxPagesPerWebsite": {
+            "title": "Pages per website",
+            "type": "integer",
+            "description": "The most pages to read on one website: the home page first, then contact, legal-notice and about pages. Most contact details sit on the first three or four.",
+            "default": 6,
+            "minimum": 1,
+            "maximum": 15,
+            "unit": "pages"
+        },
+        "defaultCountry": {
+            "title": "Country for local phone numbers",
+            "type": "string",
+            "description": "Two-letter country code (US, GB, DE ...). Used only when a phone number is written without a country code and the site itself gives no hint (for example a .com site). Leave empty if your list is mixed.",
+            "editor": "textfield"
+        },
+        "genericEmailsOnly": {
+            "title": "Company mailboxes only",
+            "type": "boolean",
+            "description": "Return only shared mailboxes such as info@, contact@ or sales@ and leave out addresses that look like a named person.",
+            "default": false
+        },
+        "checkEmailDomain": {
+            "title": "Check that the email's domain accepts mail",
+            "type": "boolean",
+            "description": "Looks up the mail records of each email's domain. Addresses on a domain that cannot receive mail are ranked last and marked. No message is sent and no mailbox is contacted.",
+            "default": true
+        },
+        "respectRobotsTxt": {
+            "title": "Follow robots.txt",
+            "type": "boolean",
+            "description": "Skip pages and sites whose robots.txt asks automated visitors to stay out. Recommended.",
+            "default": true,
+            "sectionCaption": "Advanced"
+        },
+        "maxConcurrency": {
+            "title": "Websites read at the same time",
+            "type": "integer",
+            "description": "Each website is always read one page at a time. This sets how many different websites are read in parallel.",
+            "default": 20,
+            "minimum": 1,
+            "maximum": 50
+        }
+    },
+    "required": [
+        "websites"
+    ]
+}

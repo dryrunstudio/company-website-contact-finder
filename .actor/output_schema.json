@@ -1,0 +1,13 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Output of Company Website Contact Finder",
+    "description": "One row per website in the run's default dataset: the emails, phone numbers and social profiles found, with the best email and phone picked out.",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Results",
+            "description": "One row per website.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}
